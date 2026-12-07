@@ -1,112 +1,271 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CampusConnect | Home</title>
 
-    <!-- Bootstrap and custom CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <!-- Shared navigation bar -->
-    <nav class="navbar navbar-expand-md bg-body-tertiary">
-        <div class="container flex-wrap">
-            <a class="navbar-brand" href="index.html">CampusConnect</a>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
-            <div class="navbar-nav flex-row flex-wrap gap-3">
-                <a class="nav-link active" aria-current="page" href="index.html">Home</a>
-                <a class="nav-link" href="events.html">Events</a>
-                <a class="nav-link" href="weather.html">Weather</a>
-                <a class="nav-link" href="dining.html">Dining</a>
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+                CampusConnect
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"
+                           aria-current="page">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="events.html">
+                            Events
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="weather.html">
+                            Weather
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="dining.html">
+                            Dining
+                        </a>
+                    </li>
+
+                </ul>
+
+                <button id="theme-toggle"
+                        class="btn btn-outline-light ms-lg-3 mt-2 mt-lg-0">
+                    Dark Mode
+                </button>
+
             </div>
 
-            <button id="theme-toggle" class="btn btn-outline-secondary">
-                Light / Dark
-            </button>
         </div>
+
     </nav>
 
-    <main class="container py-4">
+    <!-- Welcome Section -->
+    <header class="hero-section text-center py-5">
 
-        <!-- Welcome banner -->
-        <section class="hero p-5 mb-4 rounded">
-            <h1>Welcome to CampusConnect</h1>
-            <p>Your all-in-one guide to student life at Belmont Abbey College.</p>
-            <p>Stay updated on campus events, weather conditions, and dining hall schedules.</p>
-        </section>
+        <div class="container">
 
-        <!-- Dashboard preview cards -->
-        <div class="row g-4">
+            <h1 class="display-4 fw-bold">
+                Welcome to CampusConnect
+            </h1>
 
-            <section class="col-md-6">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="h4">Upcoming Campus Events</h2>
-                        <div id="events-preview">
-                            <p>Campus events coming soon.</p>
-                        </div>
-                        <a href="events.html" class="btn btn-primary">
-                            View Events
-                        </a>
-                    </div>
-                </div>
-            </section>
+            <p class="lead">
+                Your all-in-one dashboard for Belmont Abbey College.
+            </p>
 
-            <section class="col-md-6">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="h4">Current Campus Weather</h2>
-                        <div id="weather-preview">
-                            <p>Weather data coming soon.</p>
-                        </div>
-                        <a href="weather.html" class="btn btn-primary">
-                            View Weather
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <section class="col-md-6">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="h4">Next Dining Hall Meal</h2>
-                        <p id="next-meal">Upcoming Meal</p>
-                        <h3 id="countdown">00:00:00</h3>
-                        <a href="dining.html" class="btn btn-primary">
-                            View Dining
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <section class="col-md-6">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="h4">Quick Access</h2>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a href="events.html" class="btn btn-outline-primary">Events</a>
-                            <a href="weather.html" class="btn btn-outline-primary">Weather</a>
-                            <a href="dining.html" class="btn btn-outline-primary">Dining</a>
-                            <a href="https://belmontabbeycollege.edu/" class="btn btn-outline-primary">Resources</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <p>
+                Stay connected with campus events, live weather,
+                and dining hall information.
+            </p>
 
         </div>
+
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="container py-5">
+
+        <h2 class="mb-4">Campus Dashboard</h2>
+
+        <div class="row g-4">
+
+            <!-- Upcoming Events Card -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <h2 class="h4">Upcoming Events</h2>
+
+                        <p class="text-secondary">
+                            Stay informed about upcoming campus activities.
+                        </p>
+
+                        <div id="events-preview" class="mb-3">
+
+                            <p>Loading upcoming events...</p>
+
+                        </div>
+
+                        <a href="events.html"
+                           class="btn btn-primary mt-auto">
+                            View All Events
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Weather Card -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <h2 class="h4">Campus Weather</h2>
+
+                        <p class="text-secondary">
+                            Current weather in Belmont, North Carolina.
+                        </p>
+
+                        <div id="weather-preview" class="mb-3">
+
+                            <p>Loading weather information...</p>
+
+                        </div>
+
+                        <a href="weather.html"
+                           class="btn btn-primary mt-auto">
+                            View Weather Forecast
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Dining Hall Card -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <h2 class="h4">Campus Dining</h2>
+
+                        <p class="text-secondary">
+                            Dining hall hours and real-time countdown.
+                        </p>
+
+                        <p id="dining-status" class="fw-bold">
+                            Loading dining information...
+                        </p>
+
+                        <h3 id="next-meal" class="h6">
+                            Loading dining schedule...
+                        </h3>
+
+                        <p id="countdown" class="fs-3 fw-bold">
+                            --h --m --s
+                        </p>
+
+                        <p class="small text-secondary">
+                            Based on the stored dining schedule.
+                            Hours may vary during holidays and breaks.
+                        </p>
+
+                        <a href="dining.html"
+                           class="btn btn-primary mt-auto">
+                            View Dining Hours
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- About CampusConnect -->
+        <section class="mt-5">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h4">About CampusConnect</h2>
+
+                    <p>
+                        CampusConnect is designed to help Belmont Abbey
+                        College students stay informed and organized
+                        throughout their day.
+                    </p>
+
+                    <p class="mb-0">
+                        Students can access upcoming academic events,
+                        live weather forecasts, dining hall schedules,
+                        and a real-time dining countdown from one
+                        convenient location.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
-    <!-- Shared footer -->
-    <footer class="text-center p-4 mt-4">
-        <p>CampusConnect | Belmont Abbey College</p>
-        <a href="https://belmontabbeycollege.edu/">Campus Resources</a>
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+
+        <div class="container">
+
+            <p class="mb-1">
+                CampusConnect | Belmont Abbey College
+            </p>
+
+            <p class="mb-0">
+                &copy; 2026 CampusConnect
+            </p>
+
+        </div>
+
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Custom JavaScript -->
     <script src="js/script.js"></script>
+
 </body>
+
 </html>

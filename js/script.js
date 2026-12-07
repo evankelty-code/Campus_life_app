@@ -634,3 +634,351 @@ if (eventDateInput) {
 // Load campus events when the page opens
 displayEventsPreview();
 displayEventsList();
+
+// ========================================
+// Dining Hall Schedule and Live Countdown
+// ========================================
+
+// Regular dining hours by day of the week
+// Source: Belmont Abbey Dine on Campus
+const diningHours = {
+    0: [
+        ["10:00", "14:00"],
+        ["17:00", "19:00"]
+    ],
+    1: [["07:00", "20:30"]],
+    2: [["07:00", "20:30"]],
+    3: [["07:00", "20:30"]],
+    4: [["07:00", "20:30"]],
+    5: [["07:00", "19:00"]],
+    6: [
+        ["09:00", "14:00"],
+        ["17:00", "19:00"]
+    ]
+};
+
+// Special schedules and holiday closures
+// Add confirmed exceptions when necessary
+const diningExceptions = {};
+
+// Get current time in Belmont, North Carolina
+function getCampusTime() {
+
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+    }).formatToParts(new Date());
+
+    const values = Object.fromEntries(
+        parts.map(part => [part.type, part.value])
+    );
+
+    return new Date(
+        `${values.year}-${values.month}-${values.day}` +
+        `T${values.hour}:${values.minute}:${values.second}Z`
+    );
+}
+
+// Retrieve dining hours for a specific date
+function getDiningHours(date) {
+
+    const dateKey = date.toISOString().slice(0, 10);
+
+    if (Object.hasOwn(diningExceptions, dateKey)) {
+        return diningExceptions[dateKey];
+    }
+
+    return diningHours[date.getUTCDay()];
+}
+
+// Convert scheduled time into a date object
+function createDiningTime(date, time) {
+
+    const result = new Date(date);
+
+    const [hours, minutes] = time.split(":").map(Number);
+
+    result.setUTCHours(hours, minutes, 0, 0);
+
+    return result;
+}
+
+// Convert military time to standard time
+function formatDiningTime(time) {
+
+    const [hours, minutes] = time.split(":").map(Number);
+
+    const period = hours >= 12 ? "PM" : "AM";
+
+    return (hours % 12 || 12) + ":" +
+        String(minutes).padStart(2, "0") +
+        " " + period;
+}
+
+// Format countdown into hours, minutes, and seconds
+function formatCountdown(milliseconds) {
+
+    const totalSeconds = Math.max(
+        0,
+        Math.ceil(milliseconds / 1000)
+    );
+
+    const hours = Math.floor(totalSeconds / 3600);
+
+    const minutes = Math.floor(
+        (totalSeconds % 3600) / 60
+    );
+
+    const seconds = totalSeconds % 60;
+
+    return String(hours).padStart(2, "0") + "h " +
+        String(minutes).padStart(2, "0") + "m " +
+        String(seconds).padStart(2, "0") + "s";
+}
+
+// Format dining hours for display
+function formatDiningHours(periods) {
+
+    if (periods.length === 0) {
+        return "Closed";
+    }
+
+    return periods.map(period => {
+
+        return formatDiningTime(period[0]) +
+            " - " +
+            formatDiningTime(period[1]);
+
+    }).join(" | ");
+}
+
+// Display the upcoming seven-day schedule
+function displayWeeklyDiningSchedule() {
+
+    const scheduleElement = document.getElementById(
+        "weekly-dining-schedule"
+    );
+
+    if (!scheduleElement) {
+        return;
+    }
+
+    const now = getCampusTime();
+
+    scheduleElement.innerHTML = "";
+
+    for (let i = 0; i < 7; i++) {
+
+        const date = new Date(now);
+
+        date.setUTCDate(date.getUTCDate() + i);
+
+        const dayName = date.toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "short",
+            day: "numeric",
+            timeZone: "UTC"
+        });
+
+        const periods = getDiningHours(date);
+
+        const row = document.createElement("div");
+
+        row.className = "border-bottom py-3";
+
+        const heading = document.createElement("h3");
+
+        heading.className = "h6";
+        heading.textContent = dayName;
+
+        const hours = document.createElement("p");
+
+        hours.className = "mb-0";
+        hours.textContent = formatDiningHours(periods);
+
+        row.appendChild(heading);
+        row.appendChild(hours);
+
+        scheduleElement.appendChild(row);
+    }
+}
+
+// Track the last displayed date
+let lastDiningDate = "";
+
+// Update the dining hall countdown
+function updateDiningCountdown() {
+
+    const now = getCampusTime();
+
+    const today = now.toISOString().slice(0, 10);
+
+    const todayHours = getDiningHours(now);
+
+    // Display the current date
+    updateText(
+        "current-date",
+        now.toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+            timeZone: "UTC"
+        })
+    );
+
+    // Display today's dining hours
+    updateText(
+        "today-dining-hours",
+        formatDiningHours(todayHours)
+    );
+
+    // Refresh the weekly schedule when the date changes
+    if (today !== lastDiningDate) {
+
+        displayWeeklyDiningSchedule();
+
+        lastDiningDate = today;
+    }
+
+    let currentPeriod = null;
+    let nextPeriod = null;
+
+    // Search for current and upcoming opening periods
+    for (let i = 0; i < 14; i++) {
+
+        const date = new Date(now);
+
+        date.setUTCDate(date.getUTCDate() + i);
+
+        const periods = getDiningHours(date);
+
+        periods.forEach(period => {
+
+            const start = createDiningTime(
+                date,
+                period[0]
+            );
+
+            const end = createDiningTime(
+                date,
+                period[1]
+            );
+
+            if (now >= start && now < end) {
+
+                currentPeriod = {
+                    start: start,
+                    end: end,
+                    closingTime: period[1]
+                };
+            }
+
+            if (
+                start > now &&
+                (!nextPeriod || start < nextPeriod.start)
+            ) {
+
+                nextPeriod = {
+                    start: start,
+                    openingTime: period[0]
+                };
+            }
+        });
+    }
+
+    const diningStatus = document.getElementById(
+        "dining-status"
+    );
+
+    // Dining hall is currently open
+    if (currentPeriod) {
+
+        if (diningStatus) {
+
+            diningStatus.textContent =
+                "Dining Hall is Open";
+
+            diningStatus.className =
+                "text-success fw-bold";
+        }
+
+        updateText(
+            "next-meal",
+            "Dining Hall Closes At " +
+            formatDiningTime(currentPeriod.closingTime)
+        );
+
+        updateText(
+            "countdown",
+            formatCountdown(currentPeriod.end - now)
+        );
+
+    // Dining hall is currently closed
+    } else if (nextPeriod) {
+
+        if (diningStatus) {
+
+            diningStatus.textContent =
+                "Dining Hall is Closed";
+
+            diningStatus.className =
+                "text-danger fw-bold";
+        }
+
+        const openingDate = nextPeriod.start
+            .toISOString().slice(0, 10);
+
+        const dayName = openingDate === today
+            ? "Today"
+            : nextPeriod.start.toLocaleDateString("en-US", {
+                weekday: "long",
+                timeZone: "UTC"
+            });
+
+        updateText(
+            "next-meal",
+            "Dining Hall Opens " + dayName + " at " +
+            formatDiningTime(nextPeriod.openingTime)
+        );
+
+        updateText(
+            "countdown",
+            formatCountdown(nextPeriod.start - now)
+        );
+
+    } else {
+
+        updateText(
+            "dining-status",
+            "Dining Hall is Closed"
+        );
+
+        updateText(
+            "next-meal",
+            "No upcoming opening hours available"
+        );
+
+        updateText("countdown", "--h --m --s");
+    }
+}
+
+// Run only on the home and dining pages
+if (
+    document.getElementById("next-meal") ||
+    document.getElementById("countdown") ||
+    document.getElementById("weekly-dining-schedule")
+) {
+
+    // Load dining information immediately
+    updateDiningCountdown();
+
+    // Update countdown every second
+    setInterval(updateDiningCountdown, 1000);
+}
