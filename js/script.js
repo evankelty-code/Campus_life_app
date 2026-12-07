@@ -52,15 +52,25 @@ if (themeToggle) {
 }
 
 
+
 // ========================================
 // WeatherAPI Integration
 // ========================================
 
-// Campus location
+// WeatherAPI key and campus location
+const apiKey = "fa615c00ea204efba4f11544261611";
 const campusLocation = "Belmont, North Carolina";
+
+// WeatherAPI forecast endpoint
+const weatherURL =
+    "https://api.weatherapi.com/v1/forecast.json" +
+    "?key=" + encodeURIComponent(apiKey) +
+    "&q=" + encodeURIComponent(campusLocation) +
+    "&days=3&aqi=no&alerts=no";
 
 // Update an HTML element if it exists
 function updateText(id, value) {
+
     const element = document.getElementById(id);
 
     if (element) {
@@ -68,7 +78,7 @@ function updateText(id, value) {
     }
 }
 
-// Retrieve weather information from WeatherAPI
+// Retrieve live weather information
 async function loadWeather() {
 
     const weatherPreview = document.getElementById("weather-preview");
@@ -78,29 +88,6 @@ async function loadWeather() {
     if (!weatherPreview && !weatherPage) {
         return;
     }
-
-    // Retrieve the API key for this browser session
-    let apiKey = sessionStorage.getItem("weatherApiKey");
-
-    if (!apiKey) {
-        apiKey = prompt("Enter your WeatherAPI key:");
-
-        if (!apiKey || !apiKey.trim()) {
-            updateText("weather-status", "API key required.");
-            updateText("weather-preview", "API key required.");
-            return;
-        }
-
-        apiKey = apiKey.trim();
-        sessionStorage.setItem("weatherApiKey", apiKey);
-    }
-
-    // WeatherAPI forecast endpoint
-    const weatherURL =
-        "https://api.weatherapi.com/v1/forecast.json" +
-        "?key=" + encodeURIComponent(apiKey) +
-        "&q=" + encodeURIComponent(campusLocation) +
-        "&days=3&aqi=no&alerts=no";
 
     updateText("weather-status", "Loading weather data...");
     updateText("weather-preview", "Loading weather data...");
@@ -119,6 +106,7 @@ async function loadWeather() {
 
         // Display weather on the home dashboard
         if (weatherPreview) {
+
             weatherPreview.innerHTML = `
                 <img src="https:${current.condition.icon}"
                      alt="${current.condition.text}">
@@ -172,6 +160,7 @@ async function loadWeather() {
         const weatherIcon = document.getElementById("weather-icon");
 
         if (weatherIcon) {
+
             weatherIcon.src = "https:" + current.condition.icon;
             weatherIcon.alt = current.condition.text;
             weatherIcon.hidden = false;
@@ -259,7 +248,7 @@ async function loadWeather() {
             });
         }
 
-        // Display API source
+        // Display the weather data source
         updateText(
             "weather-status",
             "Live weather data provided by WeatherAPI.com."
@@ -267,14 +256,12 @@ async function loadWeather() {
 
     } catch (error) {
 
-        // Handle unsuccessful API requests
+        // Handle unsuccessful weather requests
         console.error("Weather API error:", error);
-
-        sessionStorage.removeItem("weatherApiKey");
 
         updateText(
             "weather-status",
-            "Unable to load weather. Check your API key and try again."
+            "Unable to load weather. Please try again."
         );
 
         updateText(
@@ -293,8 +280,9 @@ async function loadWeather() {
 const refreshWeather = document.getElementById("refresh-weather");
 
 if (refreshWeather) {
+
     refreshWeather.addEventListener("click", loadWeather);
 }
 
-// Load weather automatically when the page opens
+// Automatically load weather when the page opens
 loadWeather();
