@@ -335,3 +335,223 @@ input:focus-visible {
         transition: none !important;
     }
 }
+
+/* ========================================
+   Accessibility and Responsive Improvements
+   ======================================== */
+
+/* Prevent horizontal overflow */
+body {
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Keep footer at the bottom */
+main {
+    flex: 1;
+}
+
+/* Responsive images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Navigation improvements */
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar .nav-link {
+    padding: 10px 15px;
+    transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ffffff;
+}
+
+.navbar .nav-link.active {
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* Hero section improvements */
+.hero-section {
+    padding: 60px 20px;
+}
+
+.hero-section h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.hero-section p {
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Card improvements */
+.card {
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.card-body {
+    padding: 24px;
+    overflow-wrap: anywhere;
+}
+
+/* Button improvements */
+.btn {
+    border-radius: 6px;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #750000;
+    border-color: #750000;
+}
+
+/* Accessible keyboard navigation */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #0066cc;
+    outline-offset: 4px;
+}
+
+/* Dining countdown improvements */
+#countdown {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    font-weight: bold;
+}
+
+/* Weekly dining schedule */
+#weekly-dining-schedule > div:last-child {
+    border-bottom: none !important;
+}
+
+/* Weather forecast spacing */
+#hourly-forecast,
+#daily-forecast {
+    row-gap: 15px;
+}
+
+/* Event information */
+#events-list,
+#event-details,
+#events-preview {
+    overflow-wrap: anywhere;
+}
+
+/* Improve dark mode readability */
+[data-bs-theme="dark"] .text-secondary {
+    color: #b8bec5 !important;
+}
+
+[data-bs-theme="dark"] .card {
+    background-color: #202124;
+    border-color: #444444;
+}
+
+[data-bs-theme="dark"] .card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+[data-bs-theme="dark"] .text-success {
+    color: #75d69c !important;
+}
+
+[data-bs-theme="dark"] .text-danger {
+    color: #ff8585 !important;
+}
+
+[data-bs-theme="dark"] a:focus-visible,
+[data-bs-theme="dark"] button:focus-visible,
+[data-bs-theme="dark"] input:focus-visible,
+[data-bs-theme="dark"] select:focus-visible {
+    outline-color: #8ab4f8;
+}
+
+/* Tablet responsiveness */
+@media (max-width: 991px) {
+
+    .navbar-collapse {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    #theme-toggle {
+        width: 100%;
+    }
+
+    .hero-section {
+        padding: 40px 15px;
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 576px) {
+
+    main.container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .hero-section .lead {
+        font-size: 1rem;
+    }
+
+    .card-body {
+        padding: 18px;
+    }
+
+    .card .btn {
+        width: 100%;
+    }
+
+    #countdown {
+        font-size: 1.8rem;
+        letter-spacing: 0;
+    }
+
+    #hourly-forecast,
+    #daily-forecast {
+        row-gap: 12px;
+    }
+
+    footer {
+        font-size: 0.9rem;
+    }
+}
+
+/* Respect reduced-motion accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

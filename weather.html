@@ -1,135 +1,330 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CampusConnect | Weather</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Campus Life App | Weather</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <!-- Shared navigation bar -->
-    <nav class="navbar navbar-expand-md bg-body-tertiary">
-        <div class="container flex-wrap">
-            <a class="navbar-brand" href="index.html">CampusConnect</a>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark"
+         aria-label="Main navigation">
 
-            <div class="navbar-nav flex-row flex-wrap gap-3">
-                <a class="nav-link" href="index.html">Home</a>
-                <a class="nav-link" href="events.html">Events</a>
-                <a class="nav-link active" aria-current="page" href="weather.html">Weather</a>
-                <a class="nav-link" href="dining.html">Dining</a>
-            </div>
+        <div class="container">
 
-            <button id="theme-toggle" class="btn btn-outline-secondary">
-                Light / Dark
+            <a class="navbar-brand" href="index.html">
+                Campus Life App
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
             </button>
-        </div>
-    </nav>
 
-    <main class="container py-4">
+            <div class="collapse navbar-collapse" id="navbarNav">
 
-        <h1>Campus Weather</h1>
-        <p>Plan your day using weather conditions and forecasts for Belmont Abbey College.</p>
+                <ul class="navbar-nav ms-auto">
 
-        <!-- Current weather conditions -->
-        <section class="card mb-4">
-            <div class="card-body text-center">
-                <h2>Current Weather</h2>
-                <p>Belmont, North Carolina</p>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
 
-                <img id="weather-icon" alt="" hidden>
-                <h3 id="temperature">--°F</h3>
-                <p id="weather-condition">Weather data coming soon.</p>
-                <p id="last-updated">Last updated: --</p>
+                    <li class="nav-item">
+                        <a class="nav-link" href="events.html">Events</a>
+                    </li>
 
-                <button id="refresh-weather" class="btn btn-primary">
-                    Refresh Weather
+                    <li class="nav-item">
+                        <a class="nav-link active" href="weather.html"
+                           aria-current="page">Weather</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="dining.html">Dining</a>
+                    </li>
+
+                </ul>
+
+                <button id="theme-toggle"
+                        type="button"
+                        class="btn btn-outline-light ms-lg-3 mt-2 mt-lg-0"
+                        aria-label="Toggle light and dark mode"
+                        aria-pressed="false">
+                    Dark Mode
                 </button>
 
-                <p id="weather-status" class="mt-3" role="status">
-                    API integration pending.
-                </p>
             </div>
-        </section>
-
-        <!-- Hourly forecast -->
-        <section class="card mb-4">
-            <div class="card-body">
-                <h2 class="h4">Hourly Forecast</h2>
-
-                <div id="hourly-forecast" class="row g-3">
-                    <div class="col">
-                        <p>Hourly forecast coming soon.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="row g-4">
-
-            <!-- Three-day forecast -->
-            <section class="col-md-8">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="h4">Three-Day Forecast</h2>
-
-                        <div id="daily-forecast" class="row g-3">
-
-                            <div class="col-md-4">
-                                <div class="border rounded p-3">
-                                    <h3 class="h5">Day 1</h3>
-                                    <p>High: --°F</p>
-                                    <p>Low: --°F</p>
-                                </div>
-                            </div>
-
-                            <div class="col-md-4">
-                                <div class="border rounded p-3">
-                                    <h3 class="h5">Day 2</h3>
-                                    <p>High: --°F</p>
-                                    <p>Low: --°F</p>
-                                </div>
-                            </div>
-
-                            <div class="col-md-4">
-                                <div class="border rounded p-3">
-                                    <h3 class="h5">Day 3</h3>
-                                    <p>High: --°F</p>
-                                    <p>Low: --°F</p>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Additional weather information -->
-            <section class="col-md-4">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="h4">Weather Details</h2>
-
-                        <p>Rain Chance: <span id="rain-chance">--%</span></p>
-                        <p>Humidity: <span id="humidity">--%</span></p>
-                        <p>Wind Speed: <span id="wind-speed">-- mph</span></p>
-                        <p>Feels Like: <span id="feels-like">--°F</span></p>
-                    </div>
-                </div>
-            </section>
 
         </div>
+
+    </nav>
+
+    <!-- Page Header -->
+    <header class="hero-section text-center py-5">
+
+        <div class="container">
+
+            <h1 class="display-4 fw-bold">
+                Campus Weather
+            </h1>
+
+            <p class="lead">
+                Live weather conditions and forecasts for
+                Belmont, North Carolina.
+            </p>
+
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+
+        <!-- Current Weather -->
+        <section class="card shadow-sm mb-4">
+
+            <div class="card-body text-center p-4">
+
+                <h2 class="h4">
+                    Current Weather
+                </h2>
+
+                <p class="text-secondary">
+                    Belmont, North Carolina
+                </p>
+
+                <img id="weather-icon"
+                     alt="Current weather conditions"
+                     width="80"
+                     height="80"
+                     hidden>
+
+                <p id="temperature"
+                   class="display-3 fw-bold">
+                    --°F
+                </p>
+
+                <p id="weather-condition"
+                   class="fs-5">
+                    Loading weather conditions...
+                </p>
+
+                <p id="last-updated"
+                   class="small text-secondary">
+                    Last updated: --
+                </p>
+
+                <button id="refresh-weather"
+                        type="button"
+                        class="btn btn-primary"
+                        aria-label="Refresh current weather and forecasts">
+
+                    Refresh Weather
+
+                </button>
+
+                <p id="weather-status"
+                   class="small text-secondary mt-3 mb-0"
+                   role="status"
+                   aria-live="polite">
+
+                    Loading weather information...
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Additional Weather Information -->
+        <section class="mb-4">
+
+            <h2 class="h4 mb-3">
+                Weather Details
+            </h2>
+
+            <div class="row g-3">
+
+                <!-- Feels Like -->
+                <div class="col-6 col-lg-3">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body text-center">
+
+                            <h3 class="h6">Feels Like</h3>
+
+                            <p id="feels-like"
+                               class="fs-4 fw-bold mb-0">
+                                --°F
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Humidity -->
+                <div class="col-6 col-lg-3">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body text-center">
+
+                            <h3 class="h6">Humidity</h3>
+
+                            <p id="humidity"
+                               class="fs-4 fw-bold mb-0">
+                                --%
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Wind Speed -->
+                <div class="col-6 col-lg-3">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body text-center">
+
+                            <h3 class="h6">Wind Speed</h3>
+
+                            <p id="wind-speed"
+                               class="fs-4 fw-bold mb-0">
+                                -- mph
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Chance of Rain -->
+                <div class="col-6 col-lg-3">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body text-center">
+
+                            <h3 class="h6">Chance of Rain</h3>
+
+                            <p id="rain-chance"
+                               class="fs-4 fw-bold mb-0">
+                                --%
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Hourly Forecast -->
+        <section class="card shadow-sm mb-4">
+
+            <div class="card-body p-4">
+
+                <h2 class="h4 mb-3">
+                    Hourly Forecast
+                </h2>
+
+                <p class="text-secondary">
+                    Weather conditions for the upcoming hours.
+                </p>
+
+                <div id="hourly-forecast"
+                     class="row g-3 text-center">
+
+                    <p>Loading hourly forecast...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Three-Day Forecast -->
+        <section class="card shadow-sm mb-4">
+
+            <div class="card-body p-4">
+
+                <h2 class="h4 mb-3">
+                    Three-Day Forecast
+                </h2>
+
+                <div id="daily-forecast"
+                     class="row g-3 text-center">
+
+                    <p>Loading daily forecast...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Weather Data Source -->
+        <section class="text-center text-secondary">
+
+            <p>
+                Weather information provided by
+                <a href="https://www.weatherapi.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    WeatherAPI.com
+                </a>.
+            </p>
+
+        </section>
+
     </main>
 
-    <footer class="text-center p-4 mt-4">
-        <p>CampusConnect | Belmont Abbey College</p>
-        <a href="https://belmontabbeycollege.edu/">Campus Resources</a>
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+
+        <div class="container">
+
+            <p class="mb-1">
+                Campus Life App | Belmont Abbey College
+            </p>
+
+            <p class="mb-0">
+                &copy; 2026 Campus Life App
+            </p>
+
+        </div>
+
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <script src="js/script.js"></script>
+
 </body>
+
 </html>
