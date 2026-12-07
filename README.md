@@ -189,3 +189,23 @@ Belmont Abbey College
 - WeatherAPI.com
 - Dine on Campus
 - Bootstrap
+## Deployment
+
+Campus Life App is hosted using GitHub Pages.
+
+The application can be accessed directly through a web
+browser without installing additional software.
+
+## Final Testing
+
+The following functionality was included in final testing:
+
+- Navigation between all four pages
+- Responsive desktop, tablet, and mobile layouts
+- Light and dark mode persistence
+- Weather API integration
+- Campus event calendar and filtering
+- Real-time dining hall countdown
+- Weekly dining hall schedule
+- Accessibility and keyboard navigation
+- Error handling
