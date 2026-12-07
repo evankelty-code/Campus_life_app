@@ -1,0 +1,337 @@
+
+/* CampusConnect color scheme */
+:root {
+    --primary-color: #990000;
+    --primary-hover: #750000;
+    --background-color: #F4F5F7;
+    --card-color: #FFFFFF;
+    --text-color: #202124;
+    --secondary-text: #666666;
+    --border-color: #DDDDDD;
+}
+
+/* General page styling */
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+main {
+    flex: 1;
+}
+
+/* Page headings */
+h1 {
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-weight: 600;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: var(--primary-color) !important;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    color: #FFFFFF !important;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar .nav-link {
+    color: #EEEEEE !important;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF !important;
+}
+
+/* Welcome banner */
+.hero {
+    background: linear-gradient(135deg, #990000, #580000);
+    color: #FFFFFF;
+    border-radius: 12px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+}
+
+.hero p {
+    max-width: 750px;
+    margin-bottom: 10px;
+}
+
+/* Dashboard and information cards */
+.card {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.card h2 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* Primary buttons */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-radius: 6px;
+    padding: 9px 18px;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+}
+
+/* Outline buttons */
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #FFFFFF;
+}
+
+/* Light and dark mode button */
+#theme-toggle {
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+    border-radius: 6px;
+}
+
+#theme-toggle:hover {
+    background-color: #FFFFFF;
+    color: #990000;
+}
+
+/* Campus events page */
+#events-list .border,
+#calendar,
+#event-details {
+    border-color: var(--border-color) !important;
+}
+
+#events-list .border {
+    transition: background-color 0.2s;
+}
+
+#events-list .border:hover {
+    background-color: var(--background-color);
+}
+
+.form-control {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.form-control:focus {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(153, 0, 0, 0.15);
+}
+
+/* Campus weather page */
+#temperature {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+#weather-icon {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+#weather-condition {
+    font-size: 1.2rem;
+}
+
+#last-updated,
+#weather-status {
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+}
+
+#hourly-forecast,
+#daily-forecast {
+    text-align: center;
+}
+
+#daily-forecast .border {
+    border-color: var(--border-color) !important;
+}
+
+/* Campus dining page */
+#countdown {
+    color: var(--primary-color);
+    font-size: 3rem;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 3px;
+    margin: 15px 0;
+}
+
+#next-meal {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+#dining-status,
+#current-date {
+    color: var(--secondary-text);
+}
+
+.alert-info {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--primary-color);
+}
+
+/* Footer */
+footer {
+    background-color: #202124;
+    color: #FFFFFF;
+    border-top: 4px solid #990000;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+footer a {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Dark mode color scheme */
+[data-bs-theme="dark"] {
+    --primary-color: #FF8585;
+    --primary-hover: #B52B2B;
+    --background-color: #121212;
+    --card-color: #202124;
+    --text-color: #F1F1F1;
+    --secondary-text: #BBBBBB;
+    --border-color: #444444;
+    color-scheme: dark;
+}
+
+[data-bs-theme="dark"] .navbar {
+    background-color: #750000 !important;
+}
+
+[data-bs-theme="dark"] .btn-primary {
+    background-color: #990000;
+    border-color: #990000;
+    color: #FFFFFF;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary:hover {
+    color: #121212;
+}
+
+[data-bs-theme="dark"] footer {
+    background-color: #181818;
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #D69E36;
+    outline-offset: 3px;
+}
+
+/* Responsive styling for mobile devices */
+@media (max-width: 768px) {
+    .navbar .container {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .navbar-nav {
+        justify-content: center;
+    }
+
+    .navbar .nav-link {
+        padding: 6px 8px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero {
+        padding: 25px !important;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    #countdown {
+        font-size: 2.2rem;
+        letter-spacing: 1px;
+    }
+
+    #temperature {
+        font-size: 2.5rem;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
