@@ -1,23 +1,25 @@
 
-// CampusConnect JavaScript functionality
+"use strict";
 
-// Light and dark mode functionality
+// ========================================
+// CampusConnect JavaScript Functionality
+// ========================================
+
+// ========================================
+// Light and Dark Mode
+// ========================================
+
 const themeToggle = document.getElementById("theme-toggle");
 
-// Retrieve the user's saved theme preference
 const savedTheme = localStorage.getItem("theme") || "light";
 
-// Apply the saved theme when the page loads
 document.documentElement.setAttribute("data-bs-theme", savedTheme);
 
 // Update the theme button text
 function updateThemeButton(theme) {
     if (themeToggle) {
-        if (theme === "dark") {
-            themeToggle.textContent = "Light Mode";
-        } else {
-            themeToggle.textContent = "Dark Mode";
-        }
+        themeToggle.textContent =
+            theme === "dark" ? "Light Mode" : "Dark Mode";
 
         themeToggle.setAttribute(
             "aria-pressed", theme === "dark"
@@ -25,7 +27,6 @@ function updateThemeButton(theme) {
     }
 }
 
-// Set the initial button text
 updateThemeButton(savedTheme);
 
 // Switch between light and dark mode
@@ -36,32 +37,29 @@ if (themeToggle) {
             "data-bs-theme"
         );
 
-        const newTheme = currentTheme === "dark" ? "light" : "dark";
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
 
-        // Apply the new theme
         document.documentElement.setAttribute(
             "data-bs-theme", newTheme
         );
 
-        // Save the user's preference
         localStorage.setItem("theme", newTheme);
 
-        // Update the button text
         updateThemeButton(newTheme);
     });
 }
-
 
 
 // ========================================
 // WeatherAPI Integration
 // ========================================
 
-// WeatherAPI key and campus location
-const apiKey = "fa615c00ea204efba4f11544261611";
+// Insert your existing WeatherAPI key below
+const apiKey = "YOUR_WEATHER_API_KEY";
+
 const campusLocation = "Belmont, North Carolina";
 
-// WeatherAPI forecast endpoint
 const weatherURL =
     "https://api.weatherapi.com/v1/forecast.json" +
     "?key=" + encodeURIComponent(apiKey) +
@@ -81,8 +79,11 @@ function updateText(id, value) {
 // Retrieve live weather information
 async function loadWeather() {
 
-    const weatherPreview = document.getElementById("weather-preview");
-    const weatherPage = document.getElementById("temperature");
+    const weatherPreview =
+        document.getElementById("weather-preview");
+
+    const weatherPage =
+        document.getElementById("temperature");
 
     // Only load weather on the home and weather pages
     if (!weatherPreview && !weatherPage) {
@@ -157,26 +158,34 @@ async function loadWeather() {
         );
 
         // Display the current weather icon
-        const weatherIcon = document.getElementById("weather-icon");
+        const weatherIcon =
+            document.getElementById("weather-icon");
 
         if (weatherIcon) {
 
-            weatherIcon.src = "https:" + current.condition.icon;
+            weatherIcon.src =
+                "https:" + current.condition.icon;
+
             weatherIcon.alt = current.condition.text;
             weatherIcon.hidden = false;
         }
 
         // Display the next six hourly forecasts
-        const hourlyForecast = document.getElementById("hourly-forecast");
+        const hourlyForecast =
+            document.getElementById("hourly-forecast");
 
         if (hourlyForecast) {
 
             hourlyForecast.innerHTML = "";
 
-            const allHours = forecast.flatMap(day => day.hour);
+            const allHours = forecast.flatMap(
+                day => day.hour
+            );
 
             const upcomingHours = allHours.filter(
-                hour => hour.time_epoch >= data.location.localtime_epoch
+                hour =>
+                    hour.time_epoch >=
+                    data.location.localtime_epoch
             ).slice(0, 6);
 
             upcomingHours.forEach(hour => {
@@ -210,7 +219,8 @@ async function loadWeather() {
         }
 
         // Display the three-day forecast
-        const dailyForecast = document.getElementById("daily-forecast");
+        const dailyForecast =
+            document.getElementById("daily-forecast");
 
         if (dailyForecast) {
 
@@ -218,7 +228,8 @@ async function loadWeather() {
 
             forecast.forEach(day => {
 
-                const dayName = new Date(day.date + "T12:00:00")
+                const dayName =
+                    new Date(day.date + "T12:00:00")
                     .toLocaleDateString("en-US", {
                         weekday: "long"
                     });
@@ -235,11 +246,13 @@ async function loadWeather() {
                             <p>${day.day.condition.text}</p>
 
                             <p>
-                                High: ${Math.round(day.day.maxtemp_f)}°F
+                                High:
+                                ${Math.round(day.day.maxtemp_f)}°F
                             </p>
 
                             <p>
-                                Low: ${Math.round(day.day.mintemp_f)}°F
+                                Low:
+                                ${Math.round(day.day.mintemp_f)}°F
                             </p>
 
                         </div>
@@ -248,7 +261,6 @@ async function loadWeather() {
             });
         }
 
-        // Display the weather data source
         updateText(
             "weather-status",
             "Live weather data provided by WeatherAPI.com."
@@ -277,14 +289,13 @@ async function loadWeather() {
 }
 
 // Connect the refresh weather button
-const refreshWeather = document.getElementById("refresh-weather");
+const refreshWeather =
+    document.getElementById("refresh-weather");
 
 if (refreshWeather) {
-
     refreshWeather.addEventListener("click", loadWeather);
 }
 
-// Automatically load weather when the page opens
 loadWeather();
 
 
@@ -295,7 +306,6 @@ loadWeather();
 // Source:
 // https://belmontabbeycollege.edu/academics/calendar/
 
-// Academic calendar event information
 const campusEvents = [
     {
         title: "Final Exams Begin",
@@ -332,6 +342,14 @@ const campusEvents = [
         time: "12:00 PM",
         location: "Campus residence halls",
         description: "Residence halls close for winter break."
+    },
+    {
+        title: "Winter Break",
+        date: "2026-12-16",
+        endDate: "2027-01-09",
+        time: "All day",
+        location: "Belmont Abbey College",
+        description: "Estimated winter break period between residence hall closure and reopening."
     },
     {
         title: "Final Grades Due",
@@ -384,6 +402,13 @@ const campusEvents = [
         description: "Traditional classes are on break."
     },
     {
+        title: "St. Benedict's Day",
+        date: "2027-03-22",
+        time: "All day",
+        location: "Belmont Abbey College",
+        description: "College closed. No classes for 16-week sessions."
+    },
+    {
         title: "Easter Break",
         date: "2027-03-25",
         endDate: "2027-03-29",
@@ -404,11 +429,19 @@ const campusEvents = [
         time: "11:00 AM",
         location: "Check official commencement information",
         description: "Graduation ceremony for graduating students."
+    },
+    {
+        title: "Memorial Day",
+        date: "2027-05-31",
+        time: "All day",
+        location: "Belmont Abbey College",
+        description: "College closed for Memorial Day."
     }
 ];
 
 // Convert dates into a readable format
 function formatEventDate(date) {
+
     return new Date(date + "T12:00:00")
         .toLocaleDateString("en-US", {
             weekday: "long",
@@ -420,6 +453,7 @@ function formatEventDate(date) {
 
 // Display single-day and multi-day events
 function getEventDateRange(event) {
+
     if (event.endDate) {
         return formatEventDate(event.date) +
             " - " + formatEventDate(event.endDate);
@@ -430,6 +464,7 @@ function getEventDateRange(event) {
 
 // Get today's date using campus time
 function getTodayDate() {
+
     const parts = new Intl.DateTimeFormat("en-US", {
         timeZone: "America/New_York",
         year: "numeric",
@@ -437,11 +472,11 @@ function getTodayDate() {
         day: "2-digit"
     }).formatToParts(new Date());
 
-    const year = parts.find(part => part.type === "year").value;
-    const month = parts.find(part => part.type === "month").value;
-    const day = parts.find(part => part.type === "day").value;
+    const values = Object.fromEntries(
+        parts.map(part => [part.type, part.value])
+    );
 
-    return `${year}-${month}-${day}`;
+    return `${values.year}-${values.month}-${values.day}`;
 }
 
 // Find and sort upcoming campus events
@@ -450,25 +485,34 @@ function getUpcomingEvents() {
     const today = getTodayDate();
 
     return campusEvents
-        .filter(event => (event.endDate || event.date) >= today)
-        .sort((a, b) => a.date.localeCompare(b.date));
+        .filter(event =>
+            (event.endDate || event.date) >= today
+        )
+        .sort((a, b) =>
+            a.date.localeCompare(b.date)
+        );
 }
 
 // Display upcoming events on the home page
 function displayEventsPreview() {
 
-    const preview = document.getElementById("events-preview");
+    const preview =
+        document.getElementById("events-preview");
 
     if (!preview) {
         return;
     }
 
-    const upcomingEvents = getUpcomingEvents().slice(0, 3);
+    const upcomingEvents =
+        getUpcomingEvents().slice(0, 3);
 
     preview.innerHTML = "";
 
     if (upcomingEvents.length === 0) {
-        preview.textContent = "No upcoming events in the current calendar.";
+
+        preview.textContent =
+            "No upcoming events in the current calendar.";
+
         return;
     }
 
@@ -487,7 +531,8 @@ function displayEventsPreview() {
 // Display information about a selected event
 function showEventDetails(event) {
 
-    const details = document.getElementById("event-details");
+    const details =
+        document.getElementById("event-details");
 
     if (!details) {
         return;
@@ -528,7 +573,8 @@ function showEventDetails(event) {
 // Display the upcoming events list
 function displayEventsList() {
 
-    const eventsList = document.getElementById("events-list");
+    const eventsList =
+        document.getElementById("events-list");
 
     if (!eventsList) {
         return;
@@ -539,7 +585,10 @@ function displayEventsList() {
     eventsList.innerHTML = "";
 
     if (upcomingEvents.length === 0) {
-        eventsList.textContent = "No upcoming events in the current calendar.";
+
+        eventsList.textContent =
+            "No upcoming events in the current calendar.";
+
         return;
     }
 
@@ -559,7 +608,6 @@ function displayEventsList() {
             </button>
         `;
 
-        // Show event details when the button is clicked
         eventCard.querySelector("button")
             .addEventListener("click", function () {
                 showEventDetails(event);
@@ -572,8 +620,11 @@ function displayEventsList() {
 // Display events for the selected calendar date
 function displayCalendarEvents(selectedDate) {
 
-    const calendar = document.getElementById("calendar");
-    const details = document.getElementById("event-details");
+    const calendar =
+        document.getElementById("calendar");
+
+    const details =
+        document.getElementById("event-details");
 
     if (!calendar) {
         return;
@@ -587,10 +638,12 @@ function displayCalendarEvents(selectedDate) {
     calendar.innerHTML = "";
 
     if (details) {
-        details.textContent = "Select an event to view its details.";
+        details.textContent =
+            "Select an event to view its details.";
     }
 
     if (selectedEvents.length === 0) {
+
         calendar.textContent =
             "No events listed for this date.";
 
@@ -599,7 +652,8 @@ function displayCalendarEvents(selectedDate) {
 
     selectedEvents.forEach(event => {
 
-        const eventButton = document.createElement("button");
+        const eventButton =
+            document.createElement("button");
 
         eventButton.className =
             "btn btn-outline-primary w-100 mb-2";
@@ -615,25 +669,24 @@ function displayCalendarEvents(selectedDate) {
 }
 
 // Connect the calendar date selector
-const eventDateInput = document.getElementById("event-date");
+const eventDateInput =
+    document.getElementById("event-date");
 
 if (eventDateInput) {
 
-    // Set the calendar to today's date
     eventDateInput.value = getTodayDate();
 
     displayCalendarEvents(eventDateInput.value);
 
-    // Update the calendar when a new date is selected
     eventDateInput.addEventListener("change", function () {
 
         displayCalendarEvents(eventDateInput.value);
     });
 }
 
-// Load campus events when the page opens
 displayEventsPreview();
 displayEventsList();
+
 
 // ========================================
 // Dining Hall Schedule and Live Countdown
@@ -641,6 +694,8 @@ displayEventsList();
 
 // Regular dining hours by day of the week
 // Source: Belmont Abbey Dine on Campus
+// Sunday = 0, Saturday = 6
+
 const diningHours = {
     0: [
         ["10:00", "14:00"],
@@ -657,12 +712,90 @@ const diningHours = {
     ]
 };
 
-// Special schedules and holiday closures
-// Add confirmed exceptions when necessary
-const diningExceptions = {};
+
+// ========================================
+// Holiday and Academic Break Scheduling
+// ========================================
+
+// Source: Belmont Abbey College
+// 2026-2027 Academic Calendar
+//
+// Special dining closures are estimated using
+// academic holidays and school breaks.
+//
+// These are not confirmed dining announcements.
+// Students should verify hours with Dine on Campus.
+//
+// An empty array represents a full-day closure.
+
+// Individual holiday closures
+const diningExceptions = {
+
+    // Labor Day
+    "2026-09-07": [],
+
+    // Christmas Day
+    "2026-12-25": [],
+
+    // New Year's Day
+    "2027-01-01": [],
+
+    // Martin Luther King Jr. Day
+    "2027-01-18": [],
+
+    // St. Benedict's Day
+    "2027-03-22": [],
+
+    // Memorial Day
+    "2027-05-31": []
+};
+
+// Holiday names for the weekly schedule
+const diningHolidayNames = {
+    "2026-09-07": "Labor Day",
+    "2026-12-25": "Christmas Day",
+    "2027-01-01": "New Year's Day",
+    "2027-01-18": "Martin Luther King Jr. Day",
+    "2027-03-22": "St. Benedict's Day",
+    "2027-05-31": "Memorial Day"
+};
+
+// Extended academic break schedules
+const diningBreaks = [
+    {
+        name: "Fall Break",
+        startDate: "2026-10-15",
+        endDate: "2026-10-18",
+        hours: []
+    },
+    {
+        name: "Thanksgiving Break",
+        startDate: "2026-11-25",
+        endDate: "2026-11-29",
+        hours: []
+    },
+    {
+        name: "Winter Break",
+        startDate: "2026-12-16",
+        endDate: "2027-01-09",
+        hours: []
+    },
+    {
+        name: "Spring Break",
+        startDate: "2027-03-06",
+        endDate: "2027-03-14",
+        hours: []
+    },
+    {
+        name: "Easter Break",
+        startDate: "2027-03-25",
+        endDate: "2027-03-29",
+        hours: []
+    }
+];
 
 // Get current time in Belmont, North Carolina
-function getCampusTime() {
+function getCampusTime(instant = new Date()) {
 
     const parts = new Intl.DateTimeFormat("en-US", {
         timeZone: "America/New_York",
@@ -673,7 +806,7 @@ function getCampusTime() {
         minute: "2-digit",
         second: "2-digit",
         hourCycle: "h23"
-    }).formatToParts(new Date());
+    }).formatToParts(instant);
 
     const values = Object.fromEntries(
         parts.map(part => [part.type, part.value])
@@ -685,34 +818,95 @@ function getCampusTime() {
     );
 }
 
+// Find the academic break associated with a date
+function getDiningBreak(date) {
+
+    const dateKey = date.toISOString().slice(0, 10);
+
+    return diningBreaks.find(breakPeriod =>
+        dateKey >= breakPeriod.startDate &&
+        dateKey <= breakPeriod.endDate
+    );
+}
+
 // Retrieve dining hours for a specific date
 function getDiningHours(date) {
 
     const dateKey = date.toISOString().slice(0, 10);
 
+    // Individual holiday exceptions take priority
     if (Object.hasOwn(diningExceptions, dateKey)) {
         return diningExceptions[dateKey];
     }
 
+    // Check for an extended academic break
+    const schoolBreak = getDiningBreak(date);
+
+    if (schoolBreak) {
+        return schoolBreak.hours;
+    }
+
+    // Otherwise, use regular weekly dining hours
     return diningHours[date.getUTCDay()];
 }
 
-// Convert scheduled time into a date object
+// Retrieve the name of a holiday or school break
+function getDiningScheduleName(date) {
+
+    const dateKey = date.toISOString().slice(0, 10);
+
+    if (Object.hasOwn(diningHolidayNames, dateKey)) {
+        return diningHolidayNames[dateKey];
+    }
+
+    const schoolBreak = getDiningBreak(date);
+
+    return schoolBreak ? schoolBreak.name : "";
+}
+
+// Convert scheduled time into a campus wall-clock date
 function createDiningTime(date, time) {
 
     const result = new Date(date);
 
-    const [hours, minutes] = time.split(":").map(Number);
+    const [hours, minutes] =
+        time.split(":").map(Number);
 
     result.setUTCHours(hours, minutes, 0, 0);
 
     return result;
 }
 
+// Convert a campus wall-clock time into a real timestamp.
+// This accounts for Eastern Standard and Daylight Time.
+function campusTimeToTimestamp(campusDate) {
+
+    const target = campusDate.getTime();
+
+    let timestamp = target;
+
+    for (let i = 0; i < 4; i++) {
+
+        const localTime =
+            getCampusTime(new Date(timestamp)).getTime();
+
+        const difference = target - localTime;
+
+        if (difference === 0) {
+            break;
+        }
+
+        timestamp += difference;
+    }
+
+    return timestamp;
+}
+
 // Convert military time to standard time
 function formatDiningTime(time) {
 
-    const [hours, minutes] = time.split(":").map(Number);
+    const [hours, minutes] =
+        time.split(":").map(Number);
 
     const period = hours >= 12 ? "PM" : "AM";
 
@@ -721,7 +915,7 @@ function formatDiningTime(time) {
         " " + period;
 }
 
-// Format countdown into hours, minutes, and seconds
+// Format countdown into days, hours, minutes and seconds
 function formatCountdown(milliseconds) {
 
     const totalSeconds = Math.max(
@@ -729,7 +923,11 @@ function formatCountdown(milliseconds) {
         Math.ceil(milliseconds / 1000)
     );
 
-    const hours = Math.floor(totalSeconds / 3600);
+    const days = Math.floor(totalSeconds / 86400);
+
+    const hours = Math.floor(
+        (totalSeconds % 86400) / 3600
+    );
 
     const minutes = Math.floor(
         (totalSeconds % 3600) / 60
@@ -737,9 +935,16 @@ function formatCountdown(milliseconds) {
 
     const seconds = totalSeconds % 60;
 
-    return String(hours).padStart(2, "0") + "h " +
+    const remainingTime =
+        String(hours).padStart(2, "0") + "h " +
         String(minutes).padStart(2, "0") + "m " +
         String(seconds).padStart(2, "0") + "s";
+
+    if (days > 0) {
+        return days + "d " + remainingTime;
+    }
+
+    return remainingTime;
 }
 
 // Format dining hours for display
@@ -758,7 +963,68 @@ function formatDiningHours(periods) {
     }).join(" | ");
 }
 
-// Display the upcoming seven-day schedule
+// Display dining hours and identify academic closures
+function getDiningHoursLabel(date) {
+
+    const periods = getDiningHours(date);
+
+    const scheduleName = getDiningScheduleName(date);
+
+    if (scheduleName && periods.length === 0) {
+
+        return "Estimated closure - " + scheduleName;
+    }
+
+    if (scheduleName) {
+
+        return formatDiningHours(periods) +
+            " - " + scheduleName;
+    }
+
+    return formatDiningHours(periods);
+}
+
+// Display a notice about estimated holiday schedules
+function displayDiningScheduleNotice() {
+
+    if (document.getElementById("dining-schedule-notice")) {
+        return;
+    }
+
+    const scheduleElement = document.getElementById(
+        "weekly-dining-schedule"
+    );
+
+    const statusElement = document.getElementById(
+        "dining-status"
+    );
+
+    const target = scheduleElement || statusElement;
+
+    if (!target) {
+        return;
+    }
+
+    const notice = document.createElement("p");
+
+    notice.id = "dining-schedule-notice";
+    notice.className = "small text-body-secondary mt-3";
+
+    notice.innerHTML = `
+        Holiday and academic break closures are estimated
+        using the 2026-2027 academic calendar.
+        Confirm current hours through
+        <a href="https://dineoncampus.com/belmontabbey/hours-of-operation"
+           target="_blank"
+           rel="noopener noreferrer">
+            Dine on Campus
+        </a>.
+    `;
+
+    target.insertAdjacentElement("afterend", notice);
+}
+
+// Display the upcoming seven-day dining schedule
 function displayWeeklyDiningSchedule() {
 
     const scheduleElement = document.getElementById(
@@ -800,7 +1066,16 @@ function displayWeeklyDiningSchedule() {
         const hours = document.createElement("p");
 
         hours.className = "mb-0";
-        hours.textContent = formatDiningHours(periods);
+        hours.textContent = getDiningHoursLabel(date);
+
+        // Highlight holiday and break closures
+        if (periods.length === 0) {
+
+            hours.classList.add(
+                "text-danger",
+                "fw-bold"
+            );
+        }
 
         row.appendChild(heading);
         row.appendChild(hours);
@@ -817,9 +1092,13 @@ function updateDiningCountdown() {
 
     const now = getCampusTime();
 
+    const actualNow = Date.now();
+
     const today = now.toISOString().slice(0, 10);
 
     const todayHours = getDiningHours(now);
+
+    const scheduleName = getDiningScheduleName(now);
 
     // Display the current date
     updateText(
@@ -836,7 +1115,7 @@ function updateDiningCountdown() {
     // Display today's dining hours
     updateText(
         "today-dining-hours",
-        formatDiningHours(todayHours)
+        getDiningHoursLabel(now)
     );
 
     // Refresh the weekly schedule when the date changes
@@ -850,8 +1129,9 @@ function updateDiningCountdown() {
     let currentPeriod = null;
     let nextPeriod = null;
 
-    // Search for current and upcoming opening periods
-    for (let i = 0; i < 14; i++) {
+    // Search up to one year for the next opening.
+    // This supports extended academic break closures.
+    for (let i = 0; i < 366; i++) {
 
         const date = new Date(now);
 
@@ -871,6 +1151,7 @@ function updateDiningCountdown() {
                 period[1]
             );
 
+            // Determine whether the dining hall is open
             if (now >= start && now < end) {
 
                 currentPeriod = {
@@ -880,6 +1161,7 @@ function updateDiningCountdown() {
                 };
             }
 
+            // Find the next scheduled opening
             if (
                 start > now &&
                 (!nextPeriod || start < nextPeriod.start)
@@ -891,6 +1173,11 @@ function updateDiningCountdown() {
                 };
             }
         });
+
+        // Stop searching once an applicable period is found
+        if (currentPeriod || nextPeriod) {
+            break;
+        }
     }
 
     const diningStatus = document.getElementById(
@@ -917,11 +1204,66 @@ function updateDiningCountdown() {
 
         updateText(
             "countdown",
-            formatCountdown(currentPeriod.end - now)
+            formatCountdown(
+                campusTimeToTimestamp(currentPeriod.end) -
+                actualNow
+            )
         );
 
     // Dining hall is currently closed
     } else if (nextPeriod) {
+
+        if (diningStatus) {
+
+            if (scheduleName && todayHours.length === 0) {
+
+                diningStatus.textContent =
+                    "Estimated Closure - " + scheduleName;
+
+            } else {
+
+                diningStatus.textContent =
+                    "Dining Hall is Closed";
+            }
+
+            diningStatus.className =
+                "text-danger fw-bold";
+        }
+
+        const openingDate = nextPeriod.start
+            .toISOString().slice(0, 10);
+
+        // Include the date so extended closures are clear
+        const dayName = openingDate === today
+            ? "Today"
+            : nextPeriod.start.toLocaleDateString("en-US", {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+                timeZone: "UTC"
+            });
+
+        const openingLabel =
+            scheduleName && todayHours.length === 0
+                ? "Estimated Reopening "
+                : "Dining Hall Opens ";
+
+        updateText(
+            "next-meal",
+            openingLabel + dayName + " at " +
+            formatDiningTime(nextPeriod.openingTime)
+        );
+
+        updateText(
+            "countdown",
+            formatCountdown(
+                campusTimeToTimestamp(nextPeriod.start) -
+                actualNow
+            )
+        );
+
+    } else {
 
         if (diningStatus) {
 
@@ -932,34 +1274,6 @@ function updateDiningCountdown() {
                 "text-danger fw-bold";
         }
 
-        const openingDate = nextPeriod.start
-            .toISOString().slice(0, 10);
-
-        const dayName = openingDate === today
-            ? "Today"
-            : nextPeriod.start.toLocaleDateString("en-US", {
-                weekday: "long",
-                timeZone: "UTC"
-            });
-
-        updateText(
-            "next-meal",
-            "Dining Hall Opens " + dayName + " at " +
-            formatDiningTime(nextPeriod.openingTime)
-        );
-
-        updateText(
-            "countdown",
-            formatCountdown(nextPeriod.start - now)
-        );
-
-    } else {
-
-        updateText(
-            "dining-status",
-            "Dining Hall is Closed"
-        );
-
         updateText(
             "next-meal",
             "No upcoming opening hours available"
@@ -969,16 +1283,19 @@ function updateDiningCountdown() {
     }
 }
 
-// Run only on the home and dining pages
+// Run dining functionality only on the home and dining pages
 if (
     document.getElementById("next-meal") ||
     document.getElementById("countdown") ||
     document.getElementById("weekly-dining-schedule")
 ) {
 
-    // Load dining information immediately
+    // Display dining schedule information immediately
     updateDiningCountdown();
 
-    // Update countdown every second
+    // Display the academic schedule disclaimer
+    displayDiningScheduleNotice();
+
+    // Update the countdown every second
     setInterval(updateDiningCountdown, 1000);
 }
